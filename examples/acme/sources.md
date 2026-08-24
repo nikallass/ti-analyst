@@ -1,0 +1,4 @@
+- **Confluence, space INFRA** — network diagrams, VPN/firewall pages, application list. Reach: Atlassian MCP if present; otherwise https://wiki.acme.example/spaces/INFRA.
+- **NetBox** — devices, VMs, prefixes. Reach: NetBox skill/MCP if present; otherwise https://netbox.acme.example → Devices, filter by manufacturer.
+- **Tenable** — monthly scan exports as CSV in `./docs/tenable/`. Reach: grep by CVE ID.
+- **Person: network lead** — perimeter questions not in the wiki.

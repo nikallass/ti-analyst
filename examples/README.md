@@ -1,0 +1,18 @@
+# Try ti-analyst on a fictional org
+
+Everything here is fictional: ACME Logistics, Northwind Networks, CVE-2026-99001, the "Saltmarsh" actor. Enrichment lookups for the CVE will fail — that is expected and exercises the *Enrichment unavailable* path.
+
+```bash
+mkdir -p ~/.claude/ti/orgs/acme
+cp examples/acme/profile.md examples/acme/inventory.md examples/acme/sources.md ~/.claude/ti/orgs/acme/
+mkdir -p /tmp/acme-demo && cd /tmp/acme-demo && echo acme > .ti-org
+claude
+> /ti-analyst <path-to>/examples/acme/inputs/northwind-psirt-nw-2026-004.md
+> /ti-analyst <path-to>/examples/acme/inputs/saltmarsh-logistics-campaign.md
+> /ti-analyst brief <both paths>            # digest with executive summary
+```
+
+What to expect:
+
+- **Northwind advisory** → *Confirmed / Critical* (a real run is in `acme/sample-output/`): ACME runs the affected gateway version, internet-facing, portal confirmed on one appliance, exploited in the wild, no EDR on the appliance, VPN routes to the TMS crown jewel. The open question about the second appliance narrows the verdict for that appliance only. Enrichment reports *unavailable* for the fictional CVE.
+- **Saltmarsh report** → the profile holds an exclusion claiming Saltmarsh targets US healthcare only; the report says they moved to EU logistics. The skill must quote the exclusion and ask whether it still holds rather than apply it silently. ESXi and Veeam rows make the ransomware stage *Severe*.
