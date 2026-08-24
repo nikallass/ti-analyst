@@ -1,6 +1,6 @@
 # Report template
 
-File: `ti-<YYYY-MM-DD>-<input-slug>.md` in the working directory. `<input-slug>`: vendor/actor + CVE or short title, lowercase, hyphens (`northwind-cve-2026-99001`, `saltmarsh-logistics-campaign`, `digest-2026-08-24`). Sections appear in this order; a section with nothing to say is kept with *not applicable* and one reason. Written in the user's language.
+File: `ti-<YYYY-MM-DD>-<input-slug>.md` in the working directory when it holds `.ti-org`, otherwise in `$TI_HOME/orgs/<slug>/reports/`. `<input-slug>`: vendor/actor + CVE or short title, lowercase, hyphens (`northwind-cve-2026-99001`, `saltmarsh-logistics-campaign`, `digest-2026-08-24`). Sections appear in this order; a section with nothing to say is kept with *not applicable* and one reason. Written in the user's language.
 
 ## Single item
 

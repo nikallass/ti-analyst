@@ -2,13 +2,17 @@
 
 All files are Markdown the user may edit by hand. The skill reads them at every run and appends/updates rows; it never rewrites a file wholesale.
 
-## `.ti-org` (in the working directory)
+## `.ti-org` (in the working directory, optional)
 
-One line: the slug. Created by the skill when missing.
+One line: the slug. Pins a directory to an org — typical for a consultant with one folder per client. Written only when the user asks; without it the slug comes from the argument or a question, and reports go to `$TI_HOME/orgs/<slug>/reports/` instead of the working directory.
 
 ```
 acme
 ```
+
+## `$TI_HOME/orgs/<slug>/reports/`
+
+Reports for runs started outside a pinned directory. Created on first use.
 
 ## `$TI_HOME/orgs/<slug>/profile.md`
 

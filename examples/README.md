@@ -5,12 +5,13 @@ Everything here is fictional: ACME Logistics, Northwind Networks, CVE-2026-99001
 ```bash
 mkdir -p ~/.claude/ti/orgs/acme
 cp examples/acme/profile.md examples/acme/inventory.md examples/acme/sources.md ~/.claude/ti/orgs/acme/
-mkdir -p /tmp/acme-demo && cd /tmp/acme-demo && echo acme > .ti-org
-claude
+claude                                       # from any folder — acme is the only org, so it is picked
 > /ti-analyst <path-to>/examples/acme/inputs/northwind-psirt-nw-2026-004.md
 > /ti-analyst <path-to>/examples/acme/inputs/saltmarsh-logistics-campaign.md
 > /ti-analyst brief <both paths>            # digest with executive summary
 ```
+
+Reports land in `~/.claude/ti/orgs/acme/reports/`. To have them in the current folder instead, ask the skill to pin the folder (it writes `.ti-org`).
 
 What to expect:
 

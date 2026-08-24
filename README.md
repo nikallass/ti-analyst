@@ -31,18 +31,17 @@ npx skills add <this-repo>          # or: git clone … ~/.claude/skills/ti-anal
 ## Use
 
 ```bash
-cd ~/clients/acme                    # any folder; the skill writes .ti-org here
-claude
+claude                                          # from any folder
 > /ti-analyst https://vendor.example/psirt/NW-2026-004
-> /ti-analyst CVE-2026-99001 CVE-2026-99002
-> /ti-analyst ./reports/weekly/*.md            # several inputs → one digest
-> /ti-analyst brief <input>                    # adds an executive summary on top
-> does this affect us? <pasted report>         # triggers without the slash command
+> /ti-analyst acme CVE-2026-99001 CVE-2026-99002   # name the org up front
+> /ti-analyst ./reports/weekly/*.md               # several inputs → one digest
+> /ti-analyst brief <input>                       # adds an executive summary on top
+> does this affect us? <pasted or dropped file>   # triggers without the slash command
 ```
 
-Output: `ti-<date>-<slug>.md` in the current folder, a short summary in chat, and one row in `~/.claude/ti/log.md` (used for *Related earlier reports* over the last 90 days).
+No folder setup is needed: with one org on disk it is used; with several, name it first or answer the question. Output: `ti-<date>-<slug>.md` in `~/.claude/ti/orgs/<slug>/reports/`, a short summary in chat, and one row in `~/.claude/ti/log.md` (used for *Related earlier reports* over the last 90 days).
 
-Several organisations: one working folder per org, each with its own `.ti-org`.
+Consultants with one folder per client: ask the skill to pin the folder and it writes `.ti-org` there — from then on that folder implies the org and reports land in it.
 
 ## What leaves your machine
 
