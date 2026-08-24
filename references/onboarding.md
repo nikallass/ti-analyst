@@ -1,6 +1,6 @@
 # Onboarding interview
 
-Run once, when a slug has no folder under `$TI_HOME/orgs/`. Ask all questions in one message, numbered, each with a recommended answer, in the user's language. Every answer — including *don't know* — is written to `profile.md` / `inventory.md` / `sources.md` per [`context-schema.md`](context-schema.md); an unknown is stored as `unknown` with today's date so it is never re-asked.
+Run once, when a slug has no folder under `$TI_HOME/orgs/`. Ask all questions in one message, numbered, each with a recommended answer, in the user's language. Q0 is asked only for a named slug (the user passed one in the argument); for `default` start at Q1 and use *Organisation* as the display name. Every answer — including *don't know* — is written to `profile.md` / `inventory.md` / `sources.md` per [`context-schema.md`](context-schema.md); an unknown is stored as `unknown` with today's date so it is never re-asked.
 
 Format each question as:
 
