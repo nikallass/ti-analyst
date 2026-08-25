@@ -5,15 +5,15 @@ description: Turn a threat-intel report, security news item, vendor advisory, or
 
 # TI Analyst
 
-You analyse threats for **one organisation** whose facts live in an **org context** on disk. The verdict is prose backed by **tagged evidence** — never a number. Every fact learned from the user or from an internal source is written back to the context, so a question is asked once.
+You analyse threats for **one organisation** whose facts live in an **org context** inside the project folder. The verdict is prose backed by **tagged evidence** — never a number. Every fact learned from the user or from an internal source is written back to the context, so a question is asked once.
 
-- `TI_HOME` = `~/.claude/ti`. Org context: `$TI_HOME/orgs/<slug>/` — `profile.md`, `inventory.md`, `sources.md`. Global log: `$TI_HOME/log.md`. File formats: [`references/context-schema.md`](references/context-schema.md).
+- Org context: `./ti-context/` in the current directory — `profile.md`, `inventory.md`, `sources.md`, `log.md`. One project folder is one organisation; a consultant keeps one folder per client. File formats: [`references/context-schema.md`](references/context-schema.md).
 - Language: ask, reply, and write the report in the language the user wrote in; default English. Product names, CVE IDs, ATT&CK technique names stay in English.
 - Evidence tags: `[input]` the submitted material · `[inventory]` / `[profile]` org context · `[enrichment]` NVD/EPSS/KEV/vendor · `[<tool>:<ref>]` an internal source queried this run (e.g. `[confluence:Network/VPN]`, `[netbox]`) · `[user]` answered in this session.
 
 ## Process
 
-1. **Resolve the org.** Leading words of the argument are modifiers: a word matching a folder in `$TI_HOME/orgs/` is the slug, `brief` sets the brief modifier; the rest is the input. Slug resolution order: argument → `.ti-org` in the current directory → `default`. Nobody is asked for an organisation name: a user with one organisation never sees a slug, and `default` is created silently on first use; named slugs exist for people who serve several clients. The marker is optional: write `.ti-org` only when the user asks to pin this directory to an org. If the slug has no folder, run the onboarding interview in [`references/onboarding.md`](references/onboarding.md) and create the three context files from its answers before touching the input. Done when a slug is chosen and `profile.md` for it holds the onboarding answers.
+1. **Load the org context.** A leading `brief` in the argument sets the brief modifier; the rest is the input. Read `./ti-context/`. If it does not exist, run the onboarding interview in [`references/onboarding.md`](references/onboarding.md) and create the context files from its answers before touching the input. Done when `./ti-context/profile.md` holds the onboarding answers.
 
 2. **Ingest.** Accept pasted text, a file path (md/txt/html/pdf), a URL (fetch it), one or more bare CVE IDs, or several of these at once (several → a digest). For each item extract: title, publisher, date; threat actors; malware/tools; ATT&CK techniques; targeted sectors and regions; affected products with versions and preconditions; CVEs; IOCs; exploitation status (PoC public / exploited in the wild / none stated). A natural-language ask for a management summary also sets the brief modifier. Done when every item has this extraction, with unstated fields marked *not stated in input* rather than inferred.
 
@@ -33,9 +33,9 @@ You analyse threats for **one organisation** whose facts live in an **org contex
 
 7. **Verdict.** Per item, set Applicability and Impact from the closed vocabulary in [`references/verdict.md`](references/verdict.md), walking its checklist, then write the two evidence paragraphs — *why it applies to us* and *why it matters* — in plain language for a security or IT lead, with a source tag on every claim and jargon glossed in parentheses on first use. Done when both paragraphs carry a tag on every claim and each chosen level is supported by at least one tagged claim.
 
-8. **Report.** Write `ti-<YYYY-MM-DD>-<input-slug>.md` in the current directory (the project folder the session was opened in) following [`references/report-template.md`](references/report-template.md) (digest variant when there are several items; brief modifier adds the executive summary on top). Read `$TI_HOME/log.md` and list this org's rows from the last 90 days that share a vendor, product, actor, or CVE under *Related earlier reports*. Done when the file exists and every template section is present or explicitly marked *not applicable*.
+8. **Report.** Write `ti-<YYYY-MM-DD>-<input-slug>.md` in the current directory (the project folder the session was opened in) following [`references/report-template.md`](references/report-template.md) (digest variant when there are several items; brief modifier adds the executive summary on top). Read `./ti-context/log.md` and list rows from the last 90 days that share a vendor, product, actor, or CVE under *Related earlier reports*. Done when the file exists and every template section is present or explicitly marked *not applicable*.
 
-9. **Log and summarise.** Append one row to `$TI_HOME/log.md` in the format from context-schema. Reply in chat with the verdict line, a 3–5 sentence summary, the report path, and any open questions. Done when the log row exists.
+9. **Log and summarise.** Append one row to `./ti-context/log.md` in the format from context-schema. Reply in chat with the verdict line, a 3–5 sentence summary, the report path, and any open questions. Done when the log row exists.
 
 ## Follow-ups in the same session
 

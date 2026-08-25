@@ -7,7 +7,7 @@ File: `ti-<YYYY-MM-DD>-<input-slug>.md` in the working directory. `<input-slug>`
 ```markdown
 # <Input title>
 
-**Organisation:** <name> (`<slug>`) · **Analysed:** <YYYY-MM-DD> · **Input:** <publisher, date, URL or file>
+**Organisation:** <name> · **Analysed:** <YYYY-MM-DD> · **Input:** <publisher, date, URL or file>
 **Applicability:** <level> · **Impact:** <level>
 
 <!-- brief modifier only -->
@@ -51,7 +51,7 @@ Types: `patch` · `mitigate` · `detect` · `hunt` · `communicate`. Order by wh
 Questions still unanswered after this run, each labelled *narrows the verdict* or *does not block*, with the recommended answer. Empty → "none".
 
 ## Related earlier reports
-Rows from the log (last 90 days, same org) sharing vendor / product / actor / CVE: date, input, verdict, path. Empty → "none in the last 90 days".
+Rows from `ti-context/log.md` (last 90 days) sharing vendor / product / actor / CVE: date, input, verdict, path. Empty → "none in the last 90 days".
 
 ## Sources
 - Input: …
@@ -65,7 +65,7 @@ Rows from the log (last 90 days, same org) sharing vendor / product / actor / CV
 ```markdown
 # Threat digest — <YYYY-MM-DD>
 
-**Organisation:** <name> (`<slug>`) · **Items:** <n> · **Inputs:** <list or folder>
+**Organisation:** <name> · **Items:** <n> · **Inputs:** <list or folder>
 
 <!-- brief modifier only --> ## Executive summary … <!-- /brief -->
 

@@ -12,11 +12,14 @@ No scores. A verdict reads like *"we run two Northwind VPN Gateways on 4.2.1, bo
 
 ## How it learns your organisation
 
-The skill keeps an **org context** on disk, `~/.claude/ti/orgs/<slug>/`:
+The skill keeps an **org context** in the project folder, `./ti-context/`:
 
 - `profile.md` — industry, size, platforms, perimeter, security stack, crown jewels, and a table of *exclusions* ("we don't expose RDP", "that actor doesn't target our sector").
 - `inventory.md` — one row per technology: present / absent / unknown, exposure, criticality, **source and date**.
 - `sources.md` — where the truth lives (Confluence, NetBox, CMDB, a docs folder, a person).
+- `log.md` — one row per analysed input, used for *Related earlier reports* over the last 90 days.
+
+One project folder is one organisation. A consultant keeps one folder per client; nothing is stored outside the folder, so it can be versioned, shared with the client, or deleted as a unit.
 
 First run: a 7-question onboarding interview (industry, size, platforms, perimeter, security stack, crown jewels, sources of truth). After that, the skill asks only what the current input needs and only what the context does not already hold — at most five numbered questions per round, each with a recommended answer. *Don't know* is remembered as `unknown` and never re-asked. When you push back on a verdict ("not applicable because…"), the reason is stored and quoted in later reports.
 
@@ -31,21 +34,20 @@ npx skills add <this-repo>          # or: git clone … ~/.claude/skills/ti-anal
 ## Use
 
 ```bash
-claude                                          # from any folder
+cd ~/work/threat-intel                          # any folder: it becomes the organisation's folder
+claude
 > /ti-analyst https://vendor.example/psirt/NW-2026-004
-> /ti-analyst acme CVE-2026-99001 CVE-2026-99002   # name the org up front
-> /ti-analyst ./reports/weekly/*.md               # several inputs → one digest
+> /ti-analyst CVE-2026-99001 CVE-2026-99002
+> /ti-analyst ./inbox/*.md                        # several inputs → one digest
 > /ti-analyst brief <input>                       # adds an executive summary on top
 > does this affect us? <pasted or dropped file>   # triggers without the slash command
 ```
 
-No setup is needed: your organisation is `default` and is created silently on first use — you are never asked to name it. Consultants with several clients name one up front (`/ti-analyst acme …`); named orgs are used only when named. Output: `ti-<date>-<slug>.md` in the current folder, a short summary in chat, and one row in `~/.claude/ti/log.md` (used for *Related earlier reports* over the last 90 days).
-
-Consultants with one folder per client: ask the skill to pin the folder and it writes `.ti-org` there — from then on that folder implies the org.
+First run in a folder: the onboarding interview, then `./ti-context/` is created. Output: `ti-<date>-<slug>.md` in the folder, a short summary in chat, one row in `ti-context/log.md`.
 
 ## What leaves your machine
 
-CVE IDs are sent to NVD, FIRST (EPSS), and CISA (KEV); URLs you pass are fetched. Org context is stored locally and is not filtered — anything you type or the skill records may be included in queries to tools you have connected (your Confluence, your NetBox). Review `~/.claude/ti/` before sharing it.
+CVE IDs are sent to NVD, FIRST (EPSS), and CISA (KEV); URLs you pass are fetched. Org context is stored in the project folder and is not filtered — anything you type or the skill records may be included in queries to tools you have connected (your Confluence, your NetBox). Review `ti-context/` before sharing or committing it.
 
 ## Try it
 
@@ -56,7 +58,7 @@ CVE IDs are sent to NVD, FIRST (EPSS), and CISA (KEV); URLs you pass are fetched
 ```
 SKILL.md                        the process
 references/onboarding.md        the 8 onboarding questions
-references/context-schema.md    file formats: profile, inventory, sources, log, .ti-org
+references/context-schema.md    file formats: profile, inventory, sources, log
 references/verdict.md           the two vocabularies, the checklist, the evidence paragraphs
 references/report-template.md   single-item and digest report layouts
 examples/acme/                  fictional org context + two inputs

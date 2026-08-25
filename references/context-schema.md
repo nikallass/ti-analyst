@@ -1,20 +1,11 @@
 # Context schema
 
-All files are Markdown the user may edit by hand. The skill reads them at every run and appends/updates rows; it never rewrites a file wholesale.
+All files live in `./ti-context/` of the project folder and are Markdown the user may edit by hand. The skill reads them at every run and appends/updates rows; it never rewrites a file wholesale.
 
-## `.ti-org` (in the working directory, optional)
-
-One line: the slug. Pins a directory to an org — typical for a consultant with one folder per client. Written only when the user asks; without it the slug comes from the argument or is `default`. Reports always go to the working directory.
-
-```
-acme
-```
-
-## `$TI_HOME/orgs/<slug>/profile.md`
+## `./ti-context/profile.md`
 
 ```markdown
 ---
-slug: acme
 name: ACME Logistics
 created: 2026-08-24
 updated: 2026-08-24
@@ -61,7 +52,7 @@ Free text the user or the skill wants to keep.
 - An exclusion is **quoted** in every report whose extraction matches its scope; the user cancels it with one sentence and the row is removed.
 - `updated` is bumped on every write.
 
-## `$TI_HOME/orgs/<slug>/inventory.md`
+## `./ti-context/inventory.md`
 
 One table. One row per technology (product, platform, service), not per host.
 
@@ -80,7 +71,7 @@ One table. One row per technology (product, platform, service), not per host.
 - `Source`: `user` · `<tool>:<ref>` (`netbox`, `confluence:<space>/<page>`, `jira:<key>`) · `onboarding`.
 - Updating a row: replace the row, keep the newest `Date`. A row older than 12 months with a volatile field (Details, Exposure) is re-confirmed only when it decides a verdict.
 
-## `$TI_HOME/orgs/<slug>/sources.md`
+## `./ti-context/sources.md`
 
 Free-form list. Each entry: what it is, what it holds, how to reach it. Tool names are matched by keyword against the session's available tools/skills at run time; nothing here is a configured integration.
 
@@ -92,14 +83,14 @@ Free-form list. Each entry: what it is, what it holds, how to reach it. Tool nam
 - **Person: J. Doe (network lead)** — anything about the perimeter not in the wiki.
 ```
 
-## `$TI_HOME/log.md`
+## `./ti-context/log.md`
 
 Append-only, one row per analysed input (one row per item of a digest).
 
 ```markdown
-| Date | Org | Input | Applicability / Impact | Summary | Report |
-|---|---|---|---|---|---|
-| 2026-08-24 | acme | Northwind PSIRT NW-2026-004 (CVE-2026-99001) | Highly likely / Severe | Pre-auth RCE in the SSL-VPN we expose; patch to 4.2.3 this week. | /Users/me/clients/acme/ti-2026-08-24-northwind-cve-2026-99001.md |
+| Date | Input | Applicability / Impact | Summary | Report |
+|---|---|---|---|---|
+| 2026-08-24 | Northwind PSIRT NW-2026-004 (CVE-2026-99001) | Highly likely / Severe | Pre-auth RCE in the SSL-VPN we expose; patch to 4.2.3 this week. | ti-2026-08-24-northwind-cve-2026-99001.md |
 ```
 
-Before writing a report, this org's rows from the last 90 days sharing a vendor, product, actor, or CVE with the current input are listed under *Related earlier reports*.
+Report paths are relative to the project folder. Before writing a report, rows from the last 90 days sharing a vendor, product, actor, or CVE with the current input are listed under *Related earlier reports*.

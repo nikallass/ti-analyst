@@ -3,15 +3,15 @@
 Everything here is fictional: ACME Logistics, Northwind Networks, CVE-2026-99001, the "Saltmarsh" actor. Enrichment lookups for the CVE will fail — that is expected and exercises the *Enrichment unavailable* path.
 
 ```bash
-mkdir -p ~/.claude/ti/orgs/acme
-cp examples/acme/profile.md examples/acme/inventory.md examples/acme/sources.md ~/.claude/ti/orgs/acme/
-claude                                       # from any folder; name the org so `default` is untouched
-> /ti-analyst acme <path-to>/examples/acme/inputs/northwind-psirt-nw-2026-004.md
-> /ti-analyst acme <path-to>/examples/acme/inputs/saltmarsh-logistics-campaign.md
-> /ti-analyst acme brief <both paths>       # digest with executive summary
+mkdir -p /tmp/acme-demo/ti-context
+cp examples/acme/profile.md examples/acme/inventory.md examples/acme/sources.md /tmp/acme-demo/ti-context/
+cd /tmp/acme-demo && claude
+> /ti-analyst <path-to>/examples/acme/inputs/northwind-psirt-nw-2026-004.md
+> /ti-analyst <path-to>/examples/acme/inputs/saltmarsh-logistics-campaign.md
+> /ti-analyst brief <both paths>            # digest with executive summary
 ```
 
-Remove it afterwards with `rm -rf ~/.claude/ti/orgs/acme` (and its rows from `~/.claude/ti/log.md`).
+Delete `/tmp/acme-demo` afterwards; nothing is stored anywhere else.
 
 Reports land in the current folder.
 

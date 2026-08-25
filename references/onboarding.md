@@ -1,6 +1,6 @@
 # Onboarding interview
 
-Run once, when a slug has no folder under `$TI_HOME/orgs/`. Ask all questions in one message, numbered, each with a recommended answer, in the user's language. Q0 is asked only for a named slug (the user passed one in the argument); for `default` start at Q1 and use *Organisation* as the display name. Every answer — including *don't know* — is written to `profile.md` / `inventory.md` / `sources.md` per [`context-schema.md`](context-schema.md); an unknown is stored as `unknown` with today's date so it is never re-asked.
+Run once, when `./ti-context/` does not exist. Ask all questions in one message, numbered, each with a recommended answer, in the user's language. Every answer — including *don't know* — is written to `ti-context/profile.md` / `inventory.md` / `sources.md` per [`context-schema.md`](context-schema.md); an unknown is stored as `unknown` with today's date so it is never re-asked.
 
 Format each question as:
 
@@ -14,9 +14,7 @@ Anything the user volunteers beyond the question (product versions, host counts,
 
 ## Questions
 
-**Q0 — Slug and name.** Short unique identifier for the organisation (lowercase, `a-z0-9-`) plus the display name. Recommended: derived from the company name, e.g. `acme` — used as the folder name and in `.ti-org`.
-
-**Q1 — Industry and regions.** Sector (as threat reports name sectors: finance, healthcare, logistics, energy, public sector, SaaS…) and countries/regions of operation. Recommended: one primary sector, secondary if any, and the countries where staff or infrastructure are.
+**Q1 — Industry and regions.** (Also: how to refer to the organisation in reports — a name or just "we".) Sector (as threat reports name sectors: finance, healthcare, logistics, energy, public sector, SaaS…) and countries/regions of operation. Recommended: one primary sector, secondary if any, and the countries where staff or infrastructure are.
 
 **Q2 — Size.** Order of magnitude: employees, endpoints, servers. Recommended: rounded numbers (*~800 people, ~1 000 endpoints, ~150 servers*) — precision is not needed.
 
