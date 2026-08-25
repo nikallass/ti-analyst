@@ -1,6 +1,7 @@
 ---
 name: ti-analyst
 description: Turn a threat-intel report, security news item, vendor advisory, or CVE into analysis addressed to one specific organisation — does it apply to us, how much does it matter, what to do — with every claim backed by cited evidence from a persistent org context that grows with each answer. Use whenever the user pastes or links a threat report, advisory, threat news, or a CVE ID, asks "does this affect us / our client", or wants threat news triaged for an organisation — even when the skill is not named.
+license: MIT
 ---
 
 # TI Analyst

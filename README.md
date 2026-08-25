@@ -27,9 +27,30 @@ Before asking you, the skill tries to find the answer itself: it reads `sources.
 
 ## Install
 
+Requires [Claude Code](https://code.claude.com) (CLI, desktop app, or IDE extension). Pick one:
+
+**A. With the `skills` CLI** — installs for the current project or globally:
+
 ```bash
-npx skills add <this-repo>          # or: git clone … ~/.claude/skills/ti-analyst
+npx skills add <github-user>/ti-analyst          # project: ./.claude/skills/ti-analyst
+npx skills add <github-user>/ti-analyst -g       # global:  ~/.claude/skills/ti-analyst
 ```
+
+**B. Plain git** — global install for every project:
+
+```bash
+git clone https://github.com/<github-user>/ti-analyst ~/.claude/skills/ti-analyst
+```
+
+or per project:
+
+```bash
+git clone https://github.com/<github-user>/ti-analyst .claude/skills/ti-analyst
+```
+
+Start (or restart) Claude Code; `/ti-analyst` appears in the slash-command list. Update later with `git pull` in that folder.
+
+Enrichment (NVD, EPSS, CISA KEV) uses Claude Code's web fetch and `curl`; nothing else to install. Internal lookups use whatever MCP servers you have connected (Atlassian, NetBox, …) — none are required.
 
 ## Use
 

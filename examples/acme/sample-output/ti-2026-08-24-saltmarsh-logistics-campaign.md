@@ -1,6 +1,6 @@
 # Saltmarsh expands from US healthcare to European logistics
 
-**Organisation:** ACME Logistics (`acme`) · **Analysed:** 2026-08-24 · **Input:** Example Threat Research, 2026-08-21, file `ti-analyst/examples/acme/inputs/saltmarsh-logistics-campaign.md` (fictional report for demonstration)
+**Organisation:** ACME Logistics · **Analysed:** 2026-08-24 · **Input:** Example Threat Research, 2026-08-21, file `examples/acme/inputs/saltmarsh-logistics-campaign.md` (fictional report for demonstration)
 **Applicability:** Likely applicable · **Impact:** Severe
 
 ## Why it applies to us
@@ -71,11 +71,11 @@ Behaviours the report names without an ATT&CK ID: credentials read from browser 
 
 ## Related earlier reports
 
-- 2026-08-24 — Northwind PSIRT NW-2026-004 (CVE-2026-99001) — Confirmed / Critical — pre-auth RCE in the same SSL-VPN portal that Saltmarsh re-enters through; patch to 4.2.3 still open — `/Users/nik.a.medvedev/Downloads/Matt_Pockock_Demo/demo-acme/ti-2026-08-24-northwind-cve-2026-99001.md` (shared product: Northwind VPN Gateway; shared technique: T1133).
+- 2026-08-24 — Northwind PSIRT NW-2026-004 (CVE-2026-99001) — Confirmed / Critical — pre-auth RCE in the same SSL-VPN portal that Saltmarsh re-enters through; patch to 4.2.3 still open — `./ti-2026-08-24-northwind-cve-2026-99001.md` (shared product: Northwind VPN Gateway; shared technique: T1133).
 
 ## Sources
 
-- Input: Example Threat Research, "Saltmarsh expands from US healthcare to European logistics", 2026-08-21 — `ti-analyst/examples/acme/inputs/saltmarsh-logistics-campaign.md` (fictional).
+- Input: Example Threat Research, "Saltmarsh expands from US healthcare to European logistics", 2026-08-21 — `examples/acme/inputs/saltmarsh-logistics-campaign.md` (fictional).
 - Enrichment: not applicable — the input carries no CVE and links no vendor advisory; NVD, EPSS and CISA KEV were not queried. IOC domains were not resolved (fictional, reserved documentation ranges).
 - Internal: `confluence:INFRA` — attempted via Atlassian MCP, `confluence_search` permission not granted; nothing read. No NetBox, Tenable export or Defender tool in session.
 - Context: inventory rows Northwind VPN Gateway, VMware ESXi, Veeam Backup & Replication, CrowdStrike Falcon, Splunk, Microsoft Windows 11, Microsoft Defender for Office 365, Active Directory (on-prem); profile sections Industry and regions, Platforms, Perimeter, Security stack, Crown jewels, Exclusions, Notes; log row 2026-08-24 Northwind.
