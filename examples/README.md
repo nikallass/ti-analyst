@@ -13,7 +13,7 @@ claude                                       # from any folder; name the org so 
 
 Remove it afterwards with `rm -rf ~/.claude/ti/orgs/acme` (and its rows from `~/.claude/ti/log.md`).
 
-Reports land in `~/.claude/ti/orgs/acme/reports/`. To have them in the current folder instead, ask the skill to pin the folder (it writes `.ti-org`).
+Reports land in the current folder.
 
 What to expect:
 

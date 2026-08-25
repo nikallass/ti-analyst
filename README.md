@@ -39,9 +39,9 @@ claude                                          # from any folder
 > does this affect us? <pasted or dropped file>   # triggers without the slash command
 ```
 
-No setup is needed: your organisation is `default` and is created silently on first use — you are never asked to name it. Consultants with several clients name one up front (`/ti-analyst acme …`); named orgs are used only when named. Output: `ti-<date>-<slug>.md` in `~/.claude/ti/orgs/<slug>/reports/`, a short summary in chat, and one row in `~/.claude/ti/log.md` (used for *Related earlier reports* over the last 90 days).
+No setup is needed: your organisation is `default` and is created silently on first use — you are never asked to name it. Consultants with several clients name one up front (`/ti-analyst acme …`); named orgs are used only when named. Output: `ti-<date>-<slug>.md` in the current folder, a short summary in chat, and one row in `~/.claude/ti/log.md` (used for *Related earlier reports* over the last 90 days).
 
-Consultants with one folder per client: ask the skill to pin the folder and it writes `.ti-org` there — from then on that folder implies the org and reports land in it.
+Consultants with one folder per client: ask the skill to pin the folder and it writes `.ti-org` there — from then on that folder implies the org.
 
 ## What leaves your machine
 
